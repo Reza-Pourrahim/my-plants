@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="My Plants">
+<meta name="theme-color" content="#0f1f0f">
+<meta name="description" content="Personal plant care tracker — watering schedules, care tips, and reminders for your houseplants.">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-192.svg">
+<title>My Plants 🌿</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="splash">
+  <div class="splash-leaf">🌿</div>
+  <h1>My Plants</h1>
+  <p>گیاهان من</p>
+</div>
+
+<div id="app" style="display:none">
+
+  <header class="header">
+    <div class="header-top">
+      <div class="header-titles">
+        <div class="header-title">My Plants 🌿</div>
+        <div class="header-sub" id="header-sub">Loading...</div>
+      </div>
+      <div class="header-stats">
+        <div class="stat-pill"><b id="stat-ok">—</b>happy</div>
+        <div class="stat-pill"><b id="stat-water">—</b>water</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search-input" id="search" type="search"
+      placeholder="Search plants... / جستجو"
+      autocomplete="off" oninput="app.render()">
+  </div>
+
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-filter="all"     onclick="app.setFilter(this)">🌿 All</div>
+    <div class="tab"        data-filter="water"   onclick="app.setFilter(this)">💧 Water now</div>
+    <div class="tab"        data-filter="easy"    onclick="app.setFilter(this)">⭐ Easy</div>
+    <div class="tab"        data-filter="flower"  onclick="app.setFilter(this)">🌸 Flowering</div>
+    <div class="tab"        data-filter="succulent" onclick="app.setFilter(this)">🌵 Succulents</div>
+  </div>
+
+  <main class="grid-wrap">
+    <div class="grid" id="grid"></div>
+    <div class="empty" id="empty" style="display:none">
+      <div class="empty-icon">🔍</div>
+      <p>No plants found</p>
+    </div>
+  </main>
+
+</div>
+
+<!-- DETAIL MODAL -->
+<div class="modal-overlay" id="modal-overlay" onclick="app.handleOverlayClick(event)">
+  <div class="modal" id="modal">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <span class="modal-cat" id="m-cat"></span>
+      <button class="modal-close" onclick="app.closeModal()">✕</button>
+    </div>
+    <div class="modal-emoji" id="m-emoji"></div>
+    <div class="modal-name"    id="m-name"></div>
+    <div class="modal-persian" id="m-persian"></div>
+    <div class="modal-latin"   id="m-latin"></div>
+    <hr class="modal-divider">
+    <div class="modal-body">
+      <div class="info-grid">
+        <div class="info-tile"><div class="info-label">💧 Watering</div>  <div class="info-val" id="m-water"></div></div>
+        <div class="info-tile"><div class="info-label">☀️ Light</div>    <div class="info-val" id="m-light"></div></div>
+        <div class="info-tile"><div class="info-label">🌡️ Temperature</div><div class="info-val" id="m-temp"></div></div>
+        <div class="info-tile"><div class="info-label">⭐ Difficulty</div><div class="info-val" id="m-diff"></div></div>
+      </div>
+      <div class="tips-box">
+        <div class="tips-label">💡 Care tips</div>
+        <div class="tips-text" id="m-tips"></div>
+      </div>
+      <div class="water-section">
+        <div class="last-water" id="m-last-water"></div>
+        <button class="water-btn" id="water-btn" onclick="app.waterPlant()">💧 Mark as watered today</button>
+      </div>
+      <div class="history-section">
+        <div class="history-label">Watering history</div>
+        <div class="history-dots" id="m-history"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="banner" id="banner"></div>
+
+<script src="js/plants.js"></script>
+<script src="js/store.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
